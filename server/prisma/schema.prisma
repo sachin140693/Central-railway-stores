@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Document {
+  id               Int       @id @default(autoincrement())
+  type             String
+  title            String
+  referenceNumber  String?   @map("reference_number")
+  subjectCategory  String?   @map("subject_category")
+  dateIssued       DateTime? @map("date_issued")
+  issuingAuthority String?   @map("issuing_authority")
+  description      String?
+  filePath         String?   @map("file_path")
+  originalName     String?   @map("original_name")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  @@map("documents")
+}
+
+model Officer {
+  id             Int      @id @default(autoincrement())
+  name           String
+  designation    String
+  department     String?
+  phone          String?
+  email          String?
+  officeLocation String?  @map("office_location")
+  displayOrder   Int      @default(0) @map("display_order")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("officers")
+}
+
+model OrgDetail {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("org_details")
+}
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("admin_users")
+}
